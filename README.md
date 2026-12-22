@@ -1022,7 +1022,4 @@ void setup() {
 
 The explanations are based on the video descriptions published by DigiKey and on summaries of each video’s content, cross-checked against the DigiKey Maker.io companion pages where available. I did not watch the videos themselves, so fine details such as exact parameter values in the demos may differ slightly from what is shown on screen. The automatic summary available for Part 11 was unreliable, so that chapter is based on the official video description instead and is the briefest. The code examples are illustrative sketches written for this guide and have not been compiled on hardware (the timer API in Part 9 is for Arduino-ESP32 core 2.x). Challenge descriptions follow the video content; the full task statements and solutions are on Maker.io (links are in each video’s description). 
 
-Playlist: youtube.com/playlist?list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz 
-
-Introduction to RTOS – explanatory guide  ·  page 29 
 
