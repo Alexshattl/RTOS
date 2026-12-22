@@ -9,24 +9,24 @@ For each video you will find what it covers, a diagram, the key ideas, the funct
 
 ### **Series at a glance** 
 
-|**Part**|**Title**|**Main topic**|**Length**|**Published**|
+|**Part**|**Title**|**Main topic**|
 |---|---|---|---|---|
-|1|What is a Real-Time<br>Operating System?|RTOS vs. super loop, tasks and<br>threads|11:34|Jan 4, 2021|
-|2|Getting Started with<br>FreeRTOS|Setting up and creating the first task|11:46|Jan 11,<br>2021|
-|3|Task Scheduling|Preemption, task states, context<br>switching|10:59|Jan 18,<br>2021|
-|4|Memory Management|Static, stack and heap; stack overflow|10:40|Jan 25,<br>2021|
-|5|Queue|Passing data safely between tasks|12:01|Feb 8,<br>2021|
-|6|Mutex|Race conditions and mutual exclusion|13:44|Feb 15,<br>2021|
-|7|Semaphore|Counting, binary and signalling|12:07|Feb 22,<br>2021|
-|8|Software Timer|Timers that call your code later|12:59|Mar 8,<br>2021|
-|9|Hardware Interrupts|ISRs, critical sections, deferred<br>handling|15:10|Mar 15,<br>2021|
-|10|Deadlock and Starvation|The dining philosophers problem|12:18|Mar 22,<br>2021|
-|11|Priority Inversion|Bounded and unbounded priority<br>inversion|12:35|Mar 29,<br>2021|
-|12|Multicore Systems|AMP vs. SMP, core affinity, spinlocks|16:27|Apr 5, 2021|
+|1|What is a Real-Time<br>Operating System?|RTOS vs. super loop, tasks and<br>threads|
+|2|Getting Started with<br>FreeRTOS|Setting up and creating the first task|
+|3|Task Scheduling|Preemption, task states, context<br>switching|
+|4|Memory Management|Static, stack and heap; stack overflow|
+|5|Queue|Passing data safely between tasks|
+|6|Mutex|Race conditions and mutual exclusion|
+|7|Semaphore|Counting, binary and signalling|
+|8|Software Timer|Timers that call your code later|
+|9|Hardware Interrupts|ISRs, critical sections, deferred<br>handling|
+|10|Deadlock and Starvation|The dining philosophers problem|
+|11|Priority Inversion|Bounded and unbounded priority<br>inversion|
+|12|Multicore Systems|AMP vs. SMP, core affinity, spinlocks|
 
 
 
-Introduction to RTOS – explanatory guide  ·  page 1 
+
 
 ## **How the series fits together** 
 
@@ -42,11 +42,11 @@ The twelve videos form a learning path in four stages:
 
 A recurring pattern is that each video ends with a hands-on challenge whose answer is published on Maker.io. Doing the challenges on a real board is the intended way to learn the material. 
 
-Introduction to RTOS – explanatory guide  ·  page 2 
+ 
 
 ## **Part 1 – What is a Real-Time Operating System (RTOS)?** 
 
-Length 11:34  ·  Published Jan 4, 2021  · <u>youtu.be/F321087yYy4</u> 
+
 
 ### **What it covers** 
 
@@ -75,7 +75,7 @@ _Figure 1. A super loop runs jobs one after another; an RTOS interleaves tasks._
 
 No code demo. The hardware for the whole series is an ESP32 (the Adafruit HUZZAH32 Feather) programmed from the Arduino IDE, chosen because the ESP32 Arduino core already ships a modified FreeRTOS. 
 
-Introduction to RTOS – explanatory guide  ·  page 3 
+
 
 ### **Code example** 
 
@@ -96,11 +96,11 @@ void loop() {
 
 #### **<mark>Challenge</mark>** <mark>None in this video; challenges start in Part 2.</mark> 
 
-Introduction to RTOS – explanatory guide  ·  page 4 
+
 
 ## **Part 2 – Getting Started with FreeRTOS** 
 
-Length 11:46  ·  Published Jan 11, 2021  · <u>youtu.be/JIr7Xm_riRs</u> 
+
 
 ### **What it covers** 
 
@@ -133,7 +133,6 @@ _Figure 2. How the pieces fit together in the ESP32 Arduino core._
 
 - `xTaskCreate()` – the vanilla FreeRTOS call; on the ESP32 the scheduler may place the task on either core. 
 
-Introduction to RTOS – explanatory guide  ·  page 5 
 
 - `vTaskDelay()` – block the calling task for a number of ticks. 
 
@@ -176,11 +175,11 @@ void loop() {}   // runs in its own task; nothing needed here
 
 **Challenge** Build on the blinky demo using your own tasks; a worked solution is on Maker.io (link in the video description). 
 
-Introduction to RTOS – explanatory guide  ·  page 6 
+
 
 ## **Part 3 – Task Scheduling** 
 
-Length 10:59  ·  Published Jan 18, 2021  · <u>youtu.be/95yUbClyf3E</u> 
+
 
 ### **What it covers** 
 
@@ -215,7 +214,7 @@ _Figure 3. The four task states and the calls that move a task between them._
 
 Two tasks share the serial port. Task 1 (priority 1) prints a sentence one character at a time, then blocks for a second; Task 2 (priority 2) prints an asterisk every 100 ms. A third control task suspends and resumes Task 2. With the baud rate dropped to 300, the asterisks visibly cut into the sentence, showing preemption by the higher-priority task. 
 
-Introduction to RTOS – explanatory guide  ·  page 7 
+
 
 ### **Code example** 
 
@@ -255,11 +254,11 @@ void setup() {
 
 **Challenge** Write two tasks: one blinks an LED, the other reads a number from the serial terminal that sets the blink rate, giving you a user interface that runs independently of the hardware control. 
 
-Introduction to RTOS – explanatory guide  ·  page 8 
+
 
 ## **Part 4 – Memory Management** 
 
-Length 10:40  ·  Published Jan 25, 2021  · <u>youtu.be/Qske3yZRW5I</u> 
+
 
 ### **What it covers** 
 
@@ -294,7 +293,7 @@ _Figure 4. Static memory, the shared heap, and what a task’s TCB and stack are
 
 - Heap-size queries – compare free heap before and after allocations to spot leaks. 
 
-Introduction to RTOS – explanatory guide  ·  page 9 
+
 
 ### **Demo** 
 
@@ -335,11 +334,11 @@ void setup() {
 
 **Challenge** Create a serial-echo program with two tasks. One reads input and, on a newline, allocates heap memory for the message; the other prints the message and frees the memory. 
 
-Introduction to RTOS – explanatory guide  ·  page 10 
+
 
 ## **Part 5 – Queue** 
 
-Length 12:01  ·  Published Feb 8, 2021  · <u>youtu.be/pHJ3lxOoWeI</u> 
+
 
 ### **What it covers** 
 
@@ -387,7 +386,7 @@ void printMessages(void *p) {
     // Timeout 0: return immediately if the queue is empty
 ```
 
-Introduction to RTOS – explanatory guide  ·  page 11 
+
 
 ```
     if (xQueueReceive(msg_queue, (void *)&item, 0) == pdTRUE) {
@@ -414,11 +413,11 @@ void loop() {
 
 **Challenge** Two tasks and two queues. Task A reads serial input, echoes it and sends a delay value via Queue 1; Task B blinks the LED at that rate and, after 100 blinks, sends a message via Queue 2 for Task A to print. Mind newline settings in your serial terminal. 
 
-Introduction to RTOS – explanatory guide  ·  page 12 
+
 
 ## **Part 6 – Mutex** 
 
-Length 13:44  ·  Published Feb 15, 2021  · <u>youtu.be/I55auRpbiTs</u> 
+
 
 ### **What it covers** 
 
@@ -455,7 +454,7 @@ _Figure 6. A race condition: both tasks read 5, so one increment is lost._
 
 Two tasks increment a shared variable with random delays in between. Without a lock the final values are inconsistent; wrapping the increment in take/give makes them consistent. 
 
-Introduction to RTOS – explanatory guide  ·  page 13 
+
 
 ### **Code example** 
 
@@ -488,11 +487,11 @@ void setup() {
 
 **Challenge** Pass a parameter to a new task safely. A local (stack) variable can go out of scope before the task reads it, so the value arrives as 0. Use a mutex to hold `setup()` until the task has copied the value (the video says openly this is a hack, and Part 7 shows the cleaner way). 
 
-Introduction to RTOS – explanatory guide  ·  page 14 
+
 
 ## **Part 7 – Semaphore** 
 
-Length 12:07  ·  Published Feb 22, 2021  · <u>youtu.be/5JcMtbA9QEE</u> 
+
 
 ### **What it covers** 
 
@@ -527,7 +526,6 @@ _Figure 7. Producers give a counting semaphore; consumers take it and block at z
 
 The Part 6 parameter hack is redone with a binary semaphore initialised to 0: `setup()` blocks on take until the task has copied its parameter and gives. A counting semaphore with a maximum of 5 then tracks five tasks that each copy a message struct, give, print and delete themselves; `setup()` takes five times to be sure all have finished. Without a mutex around the serial port, their output overlaps. 
 
-Introduction to RTOS – explanatory guide  ·  page 15 
 
 ### **Code example** 
 
@@ -568,11 +566,11 @@ xSemaphoreTake(items, portMAX_DELAY);        // count - 1
 
 **Challenge** A circular buffer with five producer tasks that each write their task number three times and two consumer tasks that print what they find. Protect the buffer with a mix of semaphores and mutexes to avoid races. 
 
-Introduction to RTOS – explanatory guide  ·  page 16 
+
 
 ## **Part 8 – Software Timer** 
 
-Length 12:59  ·  Published Mar 8, 2021  · <u>youtu.be/b1f1Iex0Tso</u> 
+
 
 ### **What it covers** 
 
@@ -618,7 +616,7 @@ _Figure 8. A one-shot timer fires once; an auto-reload timer keeps firing._
 
 Two timers share one callback and are told apart by their IDs. The auto-reload timer (1,000 ms) fires first and keeps repeating, while the one-shot timer fires only once. 
 
-Introduction to RTOS – explanatory guide  ·  page 17 
+
 
 ### **Code example** 
 
@@ -655,11 +653,11 @@ void setup() {
 
 **Challenge** Build an automatic LED “backlight” dimmer: the light stays on while the user types in the serial terminal and a software timer dims it after a period of inactivity. 
 
-Introduction to RTOS – explanatory guide  ·  page 18 
+
 
 ## **Part 9 – Hardware Interrupts** 
 
-Length 15:10  ·  Published Mar 15, 2021  · <u>youtu.be/qsflCf6ahXU</u> 
+
 
 ### **What it covers** 
 
@@ -694,7 +692,7 @@ _Figure 9. Deferred interrupt handling: the ISR only signals; a task does the wo
 
 - Critical-section enter/exit calls with a spinlock. 
 
-Introduction to RTOS – explanatory guide  ·  page 19 
+
 
 ### **Demo** 
 
@@ -748,11 +746,11 @@ portEXIT_CRITICAL(&spinlock);
 
 **Challenge** Sample the ADC ten times per second in an ISR. After ten samples (one second) the ISR wakes Task A, which computes the average. Task B echoes serial input and prints the latest average when the user types “avg”. Use a buffer that avoids overruns. 
 
-Introduction to RTOS – explanatory guide  ·  page 20 
+
 
 ## **Part 10 – Deadlock and Starvation** 
 
-Length 12:18  ·  Published Mar 22, 2021  · <u>youtu.be/hRsWi4HIENc</u> 
+
 
 ### **What it covers** 
 
@@ -783,7 +781,7 @@ _Figure 10. Dining philosophers: five tasks, five locks, one shared resource._
 
 Two tasks take two mutexes in opposite order with a deliberate delay between takes, which forces a deadlock. Fixing the order and adding timeouts shows how to avoid it. 
 
-Introduction to RTOS – explanatory guide  ·  page 21 
+
 
 ### **Code example** 
 
@@ -819,11 +817,11 @@ void setup() {
 
 **Challenge** Complete an Arduino sketch of five philosophers and implement both solutions, hierarchical resource allocation and the arbitrator, so that all philosophers eat without deadlock. 
 
-Introduction to RTOS – explanatory guide  ·  page 22 
+
 
 ## **Part 11 – Priority Inversion** 
 
-Length 12:35  ·  Published Mar 29, 2021  · <u>youtu.be/C2xKhxROmhA</u> 
+
 
 ### **What it covers** 
 
@@ -854,7 +852,7 @@ _Figure 11. Unbounded priority inversion: Medium keeps High waiting for Low’s 
 
 The challenge code starts with a low, a medium and a high-priority task sharing a lock, which exhibits unbounded priority inversion on the ESP32. 
 
-Introduction to RTOS – explanatory guide  ·  page 23 
+
 
 ### **Code example** 
 
@@ -898,11 +896,11 @@ void busyWork(uint32_t ms) {           // burn CPU without yielding
 
 **Challenge** Modify the code to remove the unbounded priority inversion (for example by using priority inheritance); a solution is linked from the video description. 
 
-Introduction to RTOS – explanatory guide  ·  page 24 
+
 
 ## **Part 12 – Multicore Systems** 
 
-Length 16:27  ·  Published Apr 5, 2021  · <u>youtu.be/LPSHUcH5aQc</u> 
+
 
 ### **What it covers** 
 
@@ -939,7 +937,7 @@ _Figure 12. Each ESP32 core has its own scheduler; kernel objects live in shared
 
 - Binary semaphores – used to synchronise tasks on different cores. 
 
-Introduction to RTOS – explanatory guide  ·  page 25 
+
 
 ### **Demo** 
 
@@ -971,7 +969,7 @@ void setup() {
 
 **Challenge** Convert the Part 9 project to use both cores: averaging samples runs on core 0 and the serial echo on core 1, with unchanged behaviour. Little more than kernel objects for synchronisation should be needed. 
 
-Introduction to RTOS – explanatory guide  ·  page 26 
+
 
 ## **Quick reference: FreeRTOS calls used in the series** 
 
@@ -993,7 +991,7 @@ Introduction to RTOS – explanatory guide  ·  page 26
 
 
 
-Introduction to RTOS – explanatory guide  ·  page 27 
+
 
 ## **Glossary** 
 
@@ -1019,7 +1017,6 @@ Introduction to RTOS – explanatory guide  ·  page 27
 
 
 
-Introduction to RTOS – explanatory guide  ·  page 28 
 
 ## **About this document** 
 
